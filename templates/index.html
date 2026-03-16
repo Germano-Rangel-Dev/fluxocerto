@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}FluxoCerto - Início{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h2>Limpe planilhas bagunçadas em segundos</h2>
+    <p>Envie seu arquivo CSV ou Excel e receba uma versão limpa, padronizada e pronta para uso.</p>
+    <div class="actions">
+        <a class="btn" href="{{ url_for('register') }}">Começar grátis</a>
+        <a class="btn secondary" href="{{ url_for('pricing') }}">Ver planos</a>
+    </div>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>Remova duplicados</h3>
+        <p>Elimine linhas repetidas automaticamente.</p>
+    </div>
+    <div class="card">
+        <h3>Padronize colunas</h3>
+        <p>Deixe os títulos organizados e consistentes.</p>
+    </div>
+    <div class="card">
+        <h3>Gere relatórios</h3>
+        <p>Receba um resumo completo do que foi alterado.</p>
+    </div>
+</section>
+{% endblock %}

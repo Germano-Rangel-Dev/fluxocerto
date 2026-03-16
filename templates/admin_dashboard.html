@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2>Painel do Administrador</h2>
+<a class="btn secondary" href="{{ url_for('admin_logout') }}">Sair do admin</a>
+
+<div class="cards">
+    {% for user in users %}
+        <div class="card">
+            <p><strong>ID:</strong> {{ user["id"] }}</p>
+            <p><strong>Nome:</strong> {{ user["name"] }}</p>
+            <p><strong>E-mail:</strong> {{ user["email"] }}</p>
+            <p><strong>Plano atual:</strong> {{ user["plan"] }}</p>
+            <p><strong>Uso:</strong> {{ user["uploads_used"] }}</p>
+
+            <form method="POST">
+                <input type="hidden" name="user_id" value="{{ user['id'] }}">
+                <select name="plan">
+                    <option value="free">Free</option>
+                    <option value="pro">Pro</option>
+                    <option value="business">Business</option>
+                </select>
+                <button type="submit" class="btn">Atualizar plano</button>
+            </form>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

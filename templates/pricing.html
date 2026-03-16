@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Planos{% endblock %}
+
+{% block content %}
+<h2>Escolha seu plano</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>Grátis</h3>
+        <p>3 planilhas por mês</p>
+        <p>R$ 0</p>
+        <a class="btn" href="{{ url_for('register') }}">Começar</a>
+    </div>
+
+    <div class="card">
+        <h3>Pro</h3>
+        <p>50 planilhas por mês</p>
+        <p>R$ 19/mês</p>
+        <a class="btn" href="{{ mp_pro }}">Assinar no Mercado Pago</a>
+        <a class="btn secondary" href="{{ hotmart_pro }}">Assinar na Hotmart</a>
+    </div>
+
+    <div class="card">
+        <h3>Business</h3>
+        <p>300 planilhas por mês</p>
+        <p>R$ 49/mês</p>
+        <a class="btn" href="{{ mp_business }}">Assinar no Mercado Pago</a>
+        <a class="btn secondary" href="{{ hotmart_business }}">Assinar na Hotmart</a>
+    </div>
+</div>
+{% endblock %}
